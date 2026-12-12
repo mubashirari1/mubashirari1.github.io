@@ -114,17 +114,33 @@ footer{text-align:center;padding:36px 18px 100px;opacity:.85;font-size:14px;bord
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s cubic-bezier(.34,1.3,.64,1)}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{animation:none!important}}
+.menu-btn{display:none;align-items:center;justify-content:center;width:40px;height:40px;margin-left:auto;
+  border:1.5px solid rgba(242,201,76,.6);border-radius:10px;background:transparent;color:var(--cream);
+  font-size:18px;line-height:1;cursor:pointer}
+footer .foot-links{margin:12px 0 4px}
+footer .foot-links a{margin:0 10px;color:var(--gold2);font-weight:600}
+a.tel{color:var(--gold2);font-weight:700;text-decoration:underline}
+@media(max-width:640px){
+  .nav{flex-wrap:wrap;gap:8px}
+  .logo{font-size:16px}
+  .nav .btn{padding:8px 14px !important;font-size:13px !important}
+  .menu-btn{display:inline-flex}
+  .nav .links{display:none;order:5;flex-basis:100%;flex-direction:column;gap:0;padding:4px 0 8px}
+  .nav .links.open{display:flex}
+  .nav .links a{padding:11px 2px;border-top:1px solid rgba(242,201,76,.25)}
+}
 </style>
 </head>
 <body>
 <canvas id="snow"></canvas>
 <header><div class="wrap nav">
-  <div class="logo">🎄 FERIT <span>Christmas Cards</span></div>
-  <nav class="links"><a href="#templates">Templates</a><a href="#maker">Card Maker</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <a class="logo" href="#top" aria-label="FERIT Christmas Cards home">🎄 FERIT <span>Christmas Cards</span></a>
+  <nav class="links" id="navLinks"><a href="#templates">Templates</a><a href="#maker">Card Maker</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
   <a class="btn btn-red" style="padding:10px 22px;font-size:14px" href="#maker">Make My Card</a>
+  <button id="menuBtn" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
 </div></header>
 
-<div class="hero"><div class="wrap">
+<div class="hero" id="top"><div class="wrap">
   <span class="badge">🎅 CHRISTMAS SPECIAL — LIMITED TIME</span>
   <h1>Your Personalised<br><span class="script">Merry Christmas</span> Card<br>in 1 Minute</h1>
   <p>Pick from 12 premium templates, add your loved one's name, your message and even a photo. Download instantly and send on WhatsApp.</p>
@@ -169,7 +185,7 @@ footer{text-align:center;padding:36px 18px 100px;opacity:.85;font-size:14px;bord
       <input type="file" id="photo" accept="image/*">
       <div class="dl-row">
         <button class="btn btn-gold" id="dlBtn">⬇ Download Card</button>
-        <a class="btn btn-wa" id="waShare" target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+        <a class="btn btn-wa" id="waShare" target="_blank" rel="noopener" href="https://wa.me/919137565648?text=Hi!%20Mujhe%20Christmas%20card%20chahiye%20(Rs%2099).">💬 Order on WhatsApp</a>
       </div>
       <div class="unlock-box">
         <b>🔓 Paid ₹99? Enter your unlock code</b>
@@ -226,7 +242,7 @@ footer{text-align:center;padding:36px 18px 100px;opacity:.85;font-size:14px;bord
 <section id="faq" style="padding-top:10px"><div class="wrap reveal">
   <h2 class="sec-title">Questions</h2><p class="sec-sub">Everything you need to know</p>
   <div class="faq">
-    <details><summary>How do I get my card after paying ₹99?</summary><p>Pay by UPI, send the payment screenshot on our WhatsApp (+91 91375 65648). We reply with your unlock code. Enter it in the Card Maker above and download your clean, watermark-free HD card instantly.</p></details>
+    <details><summary>How do I get my card after paying ₹99?</summary><p>Pay by UPI, send the payment screenshot on our WhatsApp (<a class="tel" href="tel:+919137565648">+91 91375 65648</a>). We reply with your unlock code. Enter it in the Card Maker above and download your clean, watermark-free HD card instantly.</p></details>
     <details><summary>Can I add my own photo?</summary><p>Yes! In the Card Maker, tap "Add a photo" and your photo appears on the card in a golden circle frame.</p></details>
     <details><summary>What is the ₹299 kit?</summary><p>All 12 premium templates in HD, sent to you on WhatsApp. Make as many cards as you want — perfect for family, friends, or your shop's customers.</p></details>
     <details><summary>How fast is delivery?</summary><p>Usually within a few minutes on WhatsApp during the day. Your unlock code works immediately in the maker.</p></details>
@@ -236,8 +252,10 @@ footer{text-align:center;padding:36px 18px 100px;opacity:.85;font-size:14px;bord
 
 <footer>
   🎄 <b>FERIT Christmas Cards</b> · Made with love in India<br>
-  WhatsApp: +91 91375 65648 · UPI: mubashiransari9594-5@oksbi<br>
-  <span style="opacity:.7">All 12 templates are original FERIT artwork.</span>
+  WhatsApp: <a class="tel" href="tel:+919137565648">+91 91375 65648</a> · UPI: mubashiransari9594-5@oksbi<br>
+  <nav class="foot-links"><a href="#templates">Templates</a><a href="#maker">Card Maker</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <span style="opacity:.7">All 12 templates are original FERIT artwork.</span><br>
+  <span style="opacity:.7">© <span id="year">2026</span> FERIT Christmas Cards. All rights reserved.</span>
 </footer>
 <a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/919137565648?text=Hi!%20Mujhe%20Christmas%20card%20chahiye%20(Rs%2099).">💬 WhatsApp — ₹99 Card</a>
 
@@ -338,6 +356,7 @@ $('dlBtn').onclick=()=>{
   const a=document.createElement('a');
   a.download='FERIT-Christmas-Card-'+cur.id+(unlocked?'':'-preview')+'.png';
   a.href=cv.toDataURL('image/png'); a.click();
+  const b=$('dlBtn'),t=b.textContent;b.textContent='✅ Downloaded!';setTimeout(()=>b.textContent=t,2200);
 };
 // unlock (soft gate: code sent on WhatsApp after UPI payment)
 async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
@@ -351,7 +370,7 @@ $('unlockBtn').onclick=async()=>{
   if(await sha256(code)===CODE_HASH){unlocked=true;localStorage.setItem('ferit_xmas_unlocked','1');setUnlockedUI();draw();}
   else{$('unlockMsg').style.color='#b3122e';$('unlockMsg').textContent='❌ Wrong code. Pay ₹99 by UPI and send screenshot on WhatsApp to get your code.';}
 };
-$('copyUpi').onclick=()=>{navigator.clipboard.writeText($('upiId').textContent).then(()=>{$('copyUpi').textContent='Copied ✓';setTimeout(()=>$('copyUpi').textContent='Copy',1600);});};
+$('copyUpi').onclick=()=>{navigator.clipboard.writeText($('upiId').textContent).then(()=>{$('copyUpi').textContent='Copied ✓';setTimeout(()=>$('copyUpi').textContent='Copy',1600);}).catch(()=>{$('copyUpi').textContent='Copy failed — long-press the UPI ID';setTimeout(()=>$('copyUpi').textContent='Copy',2600);});};
 // snowfall
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -369,6 +388,24 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 document.fonts.ready.then(()=>{selectTemplate(TEMPLATES[0]);setUnlockedUI();});
 selectTemplate(TEMPLATES[0]); setUnlockedUI();
+</script>
+<script>
+/* Mobile menu toggle + dynamic copyright year */
+(function(){
+  var btn=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');
+  if(btn&&nav){
+    btn.addEventListener('click',function(){
+      var open=nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+      btn.textContent=open?'✕':'☰';
+    });
+    nav.addEventListener('click',function(e){
+      if(e.target.closest('a')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='☰';}
+    });
+  }
+  var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();
+})();
 </script>
 </body>
 </html>
