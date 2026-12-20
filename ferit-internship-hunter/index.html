@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FERIT Internship Hunter — Find Internships & Fresher Jobs</title>
+<meta name="description" content="FERIT Internship Hunter: find Indian startups and companies, generate personalized application emails, and track every application in one place.">
+<meta property="og:title" content="FERIT Internship Hunter">
+<meta property="og:description" content="Find companies, write application emails in one click, track your internship hunt.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230ea5a4'/%3E%3Ctext x='50' y='68' font-size='56' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:#0b1220;color:#e8eef7;overflow-x:hidden;line-height:1.55}
+a{color:#2dd4bf;text-decoration:none}
+header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid #1e2a44}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:14px 20px}
+.logo{font-weight:800;font-size:1.25rem;color:#fff}.logo span{color:#2dd4bf}
+.navlinks{display:flex;gap:18px;margin-left:auto}
+.navlinks a{color:#c7d2e4;font-size:.95rem}.navlinks a:hover{color:#2dd4bf}
+.burger{display:none;margin-left:auto;background:none;border:1px solid #2a3a5c;color:#fff;border-radius:8px;padding:7px 12px;font-size:1.05rem;cursor:pointer}
+.hero{max-width:1180px;margin:auto;padding:56px 20px 30px;text-align:center}
+.hero h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.15;color:#fff}
+.hero h1 span{color:#2dd4bf}
+.hero p{color:#a9b8d0;max-width:680px;margin:16px auto 0}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.stat{background:#111c31;border:1px solid #1e2a44;border-radius:14px;padding:16px 24px;min-width:140px}
+.stat b{display:block;font-size:1.6rem;color:#2dd4bf}
+.stat small{color:#8fa2c0}
+section{max-width:1180px;margin:auto;padding:38px 20px}
+h2{font-size:1.55rem;color:#fff;margin-bottom:6px}
+.sub{color:#8fa2c0;margin-bottom:20px;font-size:.96rem}
+.card{background:#111c31;border:1px solid #1e2a44;border-radius:16px;padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+label{display:block;font-size:.83rem;color:#8fa2c0;margin:12px 0 5px}
+input,select,textarea{width:100%;background:#0b1220;border:1px solid #2a3a5c;border-radius:10px;color:#e8eef7;padding:11px 12px;font-size:.95rem;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #0ea5a4;border-color:transparent}
+textarea{resize:vertical}
+.btn{display:inline-block;background:#0ea5a4;color:#04211f;font-weight:700;border:none;border-radius:10px;padding:11px 20px;cursor:pointer;font-size:.95rem;margin-top:16px}
+.btn:hover{background:#2dd4bf}
+.btn.ghost{background:transparent;color:#2dd4bf;border:1px solid #0ea5a4}
+.btn.small{padding:7px 13px;font-size:.85rem;margin-top:0}
+.btn.danger{background:transparent;color:#f87171;border:1px solid #7f2d2d}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.filters>*{flex:1;min-width:160px}
+.check{display:flex;align-items:center;gap:8px;color:#c7d2e4;font-size:.92rem;padding-top:8px}
+.check input{width:auto}
+.company{background:#111c31;border:1px solid #1e2a44;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.company h3{color:#fff;font-size:1.08rem}
+.meta{color:#8fa2c0;font-size:.86rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:#0b2b2a;color:#2dd4bf;border:1px solid #134e4a;border-radius:999px;padding:2px 10px;font-size:.74rem}
+.tag.loc{background:#17263f;color:#93c5fd;border-color:#27406b}
+.company .row{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #1e2a44;vertical-align:top}
+th{color:#8fa2c0;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.pill{border-radius:999px;padding:2px 10px;font-size:.76rem;font-weight:700;white-space:nowrap}
+.p-Applied{background:#17263f;color:#93c5fd}.p-Replied{background:#2b2108;color:#fbbf24}
+.p-Interview{background:#2a1145;color:#c084fc}.p-Rejected{background:#3a1212;color:#f87171}
+.p-Selected{background:#0b2b1c;color:#34d399}
+.task{display:flex;gap:12px;align-items:flex-start;background:#111c31;border:1px solid #1e2a44;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.task input{width:20px;height:20px;margin-top:2px;flex:none}
+.task.done span{text-decoration:line-through;color:#64748b}
+.progress{height:10px;background:#1e2a44;border-radius:99px;overflow:hidden;margin:14px 0 22px}
+.progress div{height:100%;background:linear-gradient(90deg,#0ea5a4,#2dd4bf);width:0;transition:width .3s}
+.portal{display:block;background:#111c31;border:1px solid #1e2a44;border-radius:14px;padding:18px}
+.portal:hover{border-color:#0ea5a4}
+.portal b{color:#fff;display:block;margin-bottom:4px}
+.portal small{color:#8fa2c0}
+.note{background:#2b2108;border:1px solid #715c12;color:#fde68a;border-radius:12px;padding:14px 16px;font-size:.92rem;margin-top:16px}
+footer{border-top:1px solid #1e2a44;margin-top:30px;padding:28px 20px;text-align:center;color:#64748b;font-size:.9rem}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#0ea5a4;color:#04211f;font-weight:700;padding:12px 22px;border-radius:12px;transition:transform .3s;z-index:99}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.empty{color:#64748b;text-align:center;padding:26px}
+@media(max-width:820px){
+ .grid2,.grid3{grid-template-columns:1fr}
+ .burger{display:block}
+ .navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:#0e1830;flex-direction:column;padding:16px 20px;border-bottom:1px solid #1e2a44}
+ .navlinks.open{display:flex}
+ table{font-size:.84rem}th:nth-child(5),td:nth-child(5){display:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <div class="logo">FERIT <span>Internship Hunter</span></div>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <nav class="navlinks" id="navlinks">
+   <a href="#profile">My Profile</a><a href="#companies">Companies</a>
+   <a href="#portals">Job Portals</a><a href="#email">Email Generator</a>
+   <a href="#tracker">Tracker</a><a href="#plan">Daily Plan</a>
+  </nav>
+ </div>
+</header>
+
+<div class="hero">
+ <h1>Find internships. Send applications.<br><span>Track every reply.</span></h1>
+ <p>A free tool to hunt internships and fresher jobs at Indian startups and companies — with ready email templates written from your real profile.</p>
+ <div class="stats">
+  <div class="stat"><b id="statCompanies">40+</b><small>Companies listed</small></div>
+  <div class="stat"><b id="statApplied">0</b><small>Applications tracked</small></div>
+  <div class="stat"><b id="statReplies">0</b><small>Replies / interviews</small></div>
+  <div class="stat"><b id="statToday">0%</b><small>Today's plan done</small></div>
+ </div>
+</div>
+
+<section id="profile">
+ <h2>👤 My Profile</h2>
+ <p class="sub">This information is used to write your application emails. Edit anything — it saves automatically on this device.</p>
+ <div class="card">
+  <div class="grid2">
+   <div><label>Full name</label><input id="p_name"></div>
+   <div><label>Phone</label><input id="p_phone"></div>
+   <div><label>Email</label><input id="p_email" placeholder="your.email@gmail.com"></div>
+   <div><label>City</label><input id="p_city"></div>
+   <div><label>Education</label><input id="p_education"></div>
+   <div><label>Looking for</label><input id="p_looking"></div>
+  </div>
+  <label>Skills (comma separated)</label>
+  <textarea id="p_skills" rows="2"></textarea>
+  <label>About me (2–3 honest lines used in emails)</label>
+  <textarea id="p_about" rows="3"></textarea>
+  <button class="btn" onclick="saveProfile(true)">Save Profile</button>
+ </div>
+</section>
+
+<section id="companies">
+ <h2>🏢 Company Finder</h2>
+ <p class="sub">Real Indian startups and companies that regularly hire interns and freshers. Open their careers page, or click “Write Email” to generate a personalised application. We never invent hiring emails — always apply through the official careers page or a contact you find there.</p>
+ <div class="filters">
+  <input id="f_search" placeholder="Search company or sector…">
+  <select id="f_role">
+   <option value="">All roles</option><option>Data Entry</option><option>Excel / MIS</option>
+   <option>Python Intern</option><option>Web Development</option><option>IT Support</option>
+   <option>Data Analytics</option><option>Operations</option><option>Customer Support</option>
+  </select>
+  <select id="f_city">
+   <option value="">All locations</option><option>Mumbai</option><option>Bengaluru</option>
+   <option>Delhi NCR</option><option>Pune</option><option>Hyderabad</option><option>Chennai</option><option>Remote</option>
+  </select>
+  <label class="check"><input type="checkbox" id="f_remote"> Remote-friendly only</label>
+ </div>
+ <div class="grid3" id="companyGrid"></div>
+ <p class="empty" id="noCompanies" style="display:none">No companies match these filters. Try clearing the search.</p>
+</section>
+
+<section id="portals">
+ <h2>🔎 Job Portal Searches</h2>
+ <p class="sub">One-click searches, already filled with roles that match your skills — remote and Mumbai.</p>
+ <div class="grid3" id="portalGrid"></div>
+</section>
+
+<section id="email">
+ <h2>✉️ Email Generator</h2>
+ <p class="sub">Pick a company and role — get a ready, honest application email. Copy it or open it in your mail app, attach your resume, and send it yourself. (Auto-sending is intentionally not included: it gets accounts banned as spam.)</p>
+ <div class="card">
+  <div class="grid3">
+   <div><label>Company</label><select id="e_company"></select></div>
+   <div><label>Or type a company name</label><input id="e_custom" placeholder="e.g. ABC Traders"></div>
+   <div><label>Role</label>
+    <select id="e_role"><option>Internship</option><option>Data Entry Operator</option>
+    <option>Excel / MIS Executive</option><option>Python Intern</option>
+    <option>Web Development Intern</option><option>IT Support Executive</option>
+    <option>Data Analytics Intern</option><option>Fresher — Any Suitable Role</option></select></div>
+   <div><label>Template</label>
+    <select id="e_template"><option value="internship">Internship application</option>
+    <option value="fresher">Fresher job application</option>
+    <option value="dataentry">Data entry / Excel application</option></select></div>
+   <div><label>Send to (email from careers page)</label><input id="e_to" placeholder="hr@company.com"></div>
+   <div><label>Contact person name (optional)</label><input id="e_person" placeholder="e.g. Priya Sharma"></div>
+  </div>
+  <button class="btn" onclick="generateEmail()">Generate Email</button>
+  <label style="margin-top:20px">Subject</label>
+  <input id="e_subject" readonly>
+  <label>Email body</label>
+  <textarea id="e_body" rows="14" readonly></textarea>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+   <button class="btn" onclick="copyEmail()">📋 Copy Email</button>
+   <button class="btn ghost" onclick="mailtoEmail()">Open in Mail App</button>
+   <button class="btn ghost" onclick="trackFromEmail()">➕ Add to Tracker</button>
+  </div>
+  <div class="note">📄 <b>Resume:</b> attach your resume PDF before sending. Keep one copy saved on your phone named <b>Mohd_Mubashir_Ansari_Resume.pdf</b> so it is ready in one tap.</div>
+ </div>
+</section>
+
+<section id="tracker">
+ <h2>📋 Application Tracker</h2>
+ <p class="sub">Record every application so no follow-up is missed. Saved on this device.</p>
+ <div class="card">
+  <div class="grid3">
+   <div><label>Company</label><input id="t_company" placeholder="Company name"></div>
+   <div><label>Role</label><input id="t_role" placeholder="e.g. Data Entry Intern"></div>
+   <div><label>Status</label>
+    <select id="t_status"><option>Applied</option><option>Replied</option><option>Interview</option><option>Rejected</option><option>Selected</option></select></div>
+   <div><label>Date applied</label><input id="t_date" type="date"></div>
+   <div><label>Notes</label><input id="t_notes" placeholder="e.g. Follow up on Monday"></div>
+   <div><label>&nbsp;</label><button class="btn" style="margin-top:0;width:100%" onclick="addApplication()">Add Application</button></div>
+  </div>
+  <div style="overflow-x:auto;margin-top:20px">
+   <table><thead><tr><th>Company</th><th>Role</th><th>Date</th><th>Status</th><th>Notes</th><th></th></tr></thead>
+   <tbody id="trackerBody"></tbody></table>
+   <p class="empty" id="trackerEmpty">No applications yet. Send your first email above, then add it here.</p>
+  </div>
+  <button class="btn ghost" onclick="exportCSV()">⬇ Export CSV</button>
+ </div>
+</section>
+
+<section id="plan">
+ <h2>🎯 Daily Action Plan</h2>
+ <p class="sub">Consistency wins. Tick off today's tasks — the list resets every morning.</p>
+ <div class="progress"><div id="planBar"></div></div>
+ <div id="planList"></div>
+ <div class="note">⚠️ <b>Stay safe:</b> A real internship never asks you to pay a fee, deposit, or “registration charge”. If anyone asks for money, stop and walk away. Never share your Aadhaar, PAN, bank details or OTP with a “recruiter”.</div>
+</section>
+
+<footer>
+ FERIT Internship Hunter · Made for Mohd Mubashir Ansari · Your data stays in your browser (localStorage), nothing is uploaded.<br>
+ © <span id="year"></span> FERIT
+</footer>
+<div class="toast" id="toast">Saved ✓</div>
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+$('burger').onclick=()=>$('navlinks').classList.toggle('open');
+document.querySelectorAll('#navlinks a').forEach(a=>a.onclick=()=>$('navlinks').classList.remove('open'));
+$('year').textContent=new Date().getFullYear();
+
+/* ---------- Profile ---------- */
+const defaultProfile={
+ name:'Mohd Mubashir Ansari',phone:'9167545351',email:'',city:'Dharavi, Mumbai',
+ education:'Diploma in Information Technology, Vidyalankar Polytechnic, Mumbai (77%)',
+ looking:'Internship / fresher role (remote or Mumbai)',
+ skills:'Python, HTML, SQL, MS Excel, MS Word, MS PowerPoint, Git & GitHub, basic C/C++/Java',
+ about:'I completed my IT diploma from Vidyalankar Polytechnic, Mumbai, with 77%. I know Python, HTML, SQL and MS Excel, and I have built small web projects using these skills. My English is basic and I am improving it every day. I am a quick learner and I am looking for an internship or fresher role where I can contribute and grow.'
+};
+let profile={...defaultProfile,...store.get('fih_profile',{})};
+function fillProfile(){for(const k of Object.keys(defaultProfile)){$('p_'+k).value=profile[k]||''}}
+function saveProfile(notify){
+ for(const k of Object.keys(defaultProfile))profile[k]=$('p_'+k).value.trim();
+ store.set('fih_profile',profile);if(notify)toast('Profile saved ✓');
+}
+fillProfile();
+document.querySelectorAll('#profile input,#profile textarea').forEach(el=>el.addEventListener('change',()=>saveProfile(false)));
+
+/* ---------- Companies ---------- */
+const C=(name,sector,city,remote,roles,url)=>({name,sector,city,remote,roles,url});
+const companies=[
+C('Zoho','SaaS / Software','Chennai',true,['Python Intern','Web Development','IT Support','Data Analytics'],'https://www.zoho.com/careers/'),
+C('Freshworks','SaaS / Software','Chennai',true,['Web Development','IT Support','Customer Support','Data Analytics'],'https://www.freshworks.com/company/careers/'),
+C('BrowserStack','Software Testing','Mumbai',true,['Python Intern','Web Development','IT Support'],'https://www.browserstack.com/careers'),
+C('Postman','API Platform','Bengaluru',true,['Python Intern','Web Development','Data Analytics'],'https://www.postman.com/company/careers/'),
+C('Chargebee','Billing SaaS','Chennai',true,['Excel / MIS','Data Analytics','Operations'],'https://www.chargebee.com/careers/'),
+C('Razorpay','Fintech / Payments','Bengaluru',true,['Data Entry','Excel / MIS','Operations','Customer Support','Data Analytics'],'https://razorpay.com/jobs/'),
+C('Zerodha','Stock Broking','Bengaluru',false,['Excel / MIS','Operations','Customer Support'],'https://zerodha.com/careers/'),
+C('Groww','Investing App','Bengaluru',true,['Data Entry','Operations','Customer Support','Data Analytics'],'https://groww.in/careers'),
+C('CRED','Fintech','Bengaluru',false,['Operations','Customer Support','Data Analytics'],'https://careers.cred.club/'),
+C('PhonePe','Payments','Bengaluru',true,['Data Entry','Operations','Customer Support','Excel / MIS'],'https://www.phonepe.com/careers/'),
+C('Paytm','Fintech','Delhi NCR',true,['Data Entry','Excel / MIS','Customer Support','Operations'],'https://paytm.com/careers'),
+C('Khatabook','SMB Accounting','Bengaluru',true,['Data Entry','Excel / MIS','Customer Support','Operations'],'https://khatabook.com/careers'),
+C('Lendingkart','SMB Lending','Mumbai',false,['Data Entry','Excel / MIS','Operations'],'https://www.lendingkart.com/careers/'),
+C('Acko','Insurance','Bengaluru',true,['Data Entry','Customer Support','Operations'],'https://www.acko.com/careers/'),
+C('Digit Insurance','Insurance','Bengaluru',true,['Data Entry','Excel / MIS','Customer Support'],'https://www.godigit.com/careers'),
+C('Policybazaar','Insurance Marketplace','Delhi NCR',false,['Data Entry','Excel / MIS','Customer Support'],'https://www.policybazaar.com/careers/'),
+C('Swiggy','Food Delivery','Bengaluru',true,['Data Entry','Operations','Customer Support','Excel / MIS'],'https://careers.swiggy.com/'),
+C('Zomato','Food Delivery','Delhi NCR',true,['Data Entry','Operations','Customer Support'],'https://www.zomato.com/careers'),
+C('Zepto','Quick Commerce','Mumbai',false,['Data Entry','Operations','Excel / MIS'],'https://www.zeptonow.com/careers'),
+C('Blinkit','Quick Commerce','Delhi NCR',true,['Data Entry','Operations','Customer Support'],'https://blinkit.com/careers'),
+C('Meesho','Social Commerce','Bengaluru',true,['Data Entry','Operations','Customer Support','Data Analytics'],'https://www.meesho.io/jobs'),
+C('Flipkart','E-commerce','Bengaluru',true,['Data Entry','Excel / MIS','Operations','Data Analytics'],'https://www.flipkartcareers.com/'),
+C('Nykaa','Beauty E-commerce','Mumbai',true,['Data Entry','Excel / MIS','Operations','Customer Support'],'https://www.nykaa.com/careers'),
+C('Mamaearth','D2C Beauty','Delhi NCR',true,['Data Entry','Excel / MIS','Operations'],'https://mamaearth.in/pages/careers'),
+C('boAt','Consumer Electronics','Delhi NCR',false,['Data Entry','Excel / MIS','Customer Support'],'https://www.boat-lifestyle.com/pages/careers'),
+C('Lenskart','Eyewear Retail','Delhi NCR',true,['Data Entry','Operations','Customer Support'],'https://careers.lenskart.com/'),
+C('FirstCry','Kids E-commerce','Pune',true,['Data Entry','Excel / MIS','Operations'],'https://www.firstcry.com/careers'),
+C('Pepperfry','Furniture E-commerce','Mumbai',true,['Data Entry','Excel / MIS','Customer Support'],'https://www.pepperfry.com/careers.html'),
+C('Shiprocket','Logistics SaaS','Delhi NCR',true,['Data Entry','Excel / MIS','Operations','Customer Support'],'https://www.shiprocket.in/careers/'),
+C('Delhivery','Logistics','Delhi NCR',true,['Data Entry','Excel / MIS','Operations'],'https://www.delhivery.com/careers/'),
+C('Porter','Logistics','Bengaluru',true,['Data Entry','Operations','Customer Support'],'https://porter.in/careers'),
+C('Rapido','Bike Taxi','Bengaluru',true,['Data Entry','Operations','Customer Support'],'https://rapido.bike/careers'),
+C('Cars24','Used Cars','Delhi NCR',true,['Data Entry','Excel / MIS','Operations'],'https://www.cars24.com/careers/'),
+C('Spinny','Used Cars','Delhi NCR',false,['Data Entry','Operations','Customer Support'],'https://www.spinny.com/careers/'),
+C('Urban Company','Home Services','Delhi NCR',true,['Data Entry','Operations','Customer Support','Data Analytics'],'https://www.urbancompany.com/careers'),
+C('NoBroker','Real Estate','Bengaluru',true,['Data Entry','Customer Support','Operations'],'https://www.nobroker.in/careers'),
+C('Housing.com','Real Estate','Mumbai',true,['Data Entry','Excel / MIS','Customer Support'],'https://housing.com/careers'),
+C('Practo','Healthtech','Bengaluru',true,['Data Entry','Customer Support','Operations'],'https://www.practo.com/careers'),
+C('PharmEasy','Online Pharmacy','Mumbai',true,['Data Entry','Excel / MIS','Operations','Customer Support'],'https://pharmeasy.in/careers'),
+C('Tata 1mg','Online Pharmacy','Delhi NCR',true,['Data Entry','Excel / MIS','Operations'],'https://www.1mg.com/careers'),
+C('Unacademy','Edtech','Bengaluru',true,['Data Entry','Operations','Customer Support'],'https://unacademy.com/careers'),
+C('upGrad','Edtech','Mumbai',true,['Data Entry','Excel / MIS','Customer Support','Operations'],'https://www.upgrad.com/careers/'),
+C('Simplilearn','Edtech','Bengaluru',true,['Data Entry','Customer Support','Operations'],'https://www.simplilearn.com/careers'),
+C('Dream11 (Dream Sports)','Fantasy Sports','Mumbai',true,['Data Entry','Operations','Data Analytics'],'https://www.dreamsports.group/careers/'),
+C('ShareChat','Social Media','Bengaluru',true,['Data Entry','Operations','Customer Support'],'https://sharechat.com/careers'),
+C('Inshorts','News App','Delhi NCR',true,['Data Entry','Operations'],'https://inshorts.com/careers'),
+C('JioSaavn','Music Streaming','Mumbai',true,['Data Entry','Operations','Customer Support'],'https://www.jiosaavn.com/careers'),
+C('Wakefit','D2C Furniture','Bengaluru',true,['Data Entry','Excel / MIS','Customer Support'],'https://www.wakefit.co/careers'),
+C('Licious','Meat Delivery','Bengaluru',false,['Data Entry','Operations','Excel / MIS'],'https://www.licious.in/careers')
+];
+$('statCompanies').textContent=companies.length;
+function renderCompanies(){
+ const q=$('f_search').value.toLowerCase(),role=$('f_role').value,city=$('f_city').value,rem=$('f_remote').checked;
+ const list=companies.filter(c=>
+  (!q||(c.name+' '+c.sector).toLowerCase().includes(q))&&
+  (!role||c.roles.includes(role))&&
+  (!city||(city==='Remote'?c.remote:c.city===city))&&
+  (!rem||c.remote));
+ $('companyGrid').innerHTML=list.map(c=>`
+  <div class="company">
+   <h3>${c.name}</h3>
+   <div class="meta">${c.sector}</div>
+   <div class="tags"><span class="tag loc">📍 ${c.city}${c.remote?' · Remote-friendly':''}</span></div>
+   <div class="tags">${c.roles.map(r=>`<span class="tag">${r}</span>`).join('')}</div>
+   <div class="row">
+    <a class="btn small" href="${c.url}" target="_blank" rel="noopener">Careers Page ↗</a>
+    <button class="btn small ghost" onclick="pickCompany('${c.name.replace(/'/g,"\\'")}')">✉️ Write Email</button>
+   </div>
+  </div>`).join('');
+ $('noCompanies').style.display=list.length?'none':'block';
+}
+['f_search','f_role','f_city','f_remote'].forEach(id=>$(id).addEventListener('input',renderCompanies));
+renderCompanies();
+$('e_company').innerHTML=companies.map(c=>`<option>${c.name}</option>`).join('');
+function pickCompany(name){
+ $('e_company').value=name;$('e_custom').value='';
+ document.getElementById('email').scrollIntoView({behavior:'smooth'});
+ generateEmail();
+}
+
+/* ---------- Portals ---------- */
+const portals=[
+ ['Internshala — Data Entry (Remote)','Internships you can do from home','https://internshala.com/internships/data-entry-internship/'],
+ ['Internshala — Excel (Remote)','Excel / MIS internships','https://internshala.com/internships/excel-internship/'],
+ ['Internshala — Python (Remote)','Python internships','https://internshala.com/internships/python-internship/'],
+ ['Internshala — Web Development','Web dev internships','https://internshala.com/internships/web-development-internship/'],
+ ['Internshala — Mumbai Internships','All internships in Mumbai','https://internshala.com/internships/internship-in-mumbai/'],
+ ['Wellfound — Remote Internships','Startup internships, remote','https://wellfound.com/jobs?remote=true'],
+ ['Wellfound — Mumbai Startups','Startup jobs in Mumbai','https://wellfound.com/location/mumbai'],
+ ['LinkedIn — Data Entry, Mumbai','Data entry jobs near you','https://www.linkedin.com/jobs/search/?keywords=data%20entry&location=Mumbai'],
+ ['LinkedIn — Python Intern, Remote','Remote Python internships','https://www.linkedin.com/jobs/search/?keywords=python%20intern&f_WT=2'],
+ ['LinkedIn — IT Support, Mumbai','IT support fresher jobs','https://www.linkedin.com/jobs/search/?keywords=IT%20support&location=Mumbai'],
+ ['Naukri — Data Entry Fresher','Fresher data entry jobs','https://www.naukri.com/data-entry-fresher-jobs'],
+ ['Naukri — Excel / MIS Fresher','MIS executive fresher jobs','https://www.naukri.com/mis-executive-fresher-jobs']
+];
+$('portalGrid').innerHTML=portals.map(p=>`<a class="portal" href="${p[2]}" target="_blank" rel="noopener"><b>${p[0]} ↗</b><small>${p[1]}</small></a>`).join('');
+
+/* ---------- Email generator ---------- */
+function chosenCompany(){return $('e_custom').value.trim()||$('e_company').value}
+function generateEmail(){
+ saveProfile(false);
+ const company=chosenCompany(),role=$('e_role').value,tpl=$('e_template').value;
+ const person=$('e_person').value.trim();
+ const greeting=person?`Dear ${person},`:'Dear Hiring Team,';
+ const sign=`Thank you for your time and consideration.\n\nRegards,\n${profile.name}\n${profile.city}\nMobile: ${profile.phone}${profile.email?'\nEmail: '+profile.email:''}`;
+ let subject,body;
+ if(tpl==='dataentry'){
+  subject=`Application for ${role} — ${profile.name}`;
+  body=`${greeting}\n\nI am writing to apply for the ${role} position at ${company}.\n\n${profile.about}\n\nI am comfortable with MS Excel (data entry, formatting, basic formulas, sorting and filtering), MS Word and MS PowerPoint, and I can type and maintain records accurately. I also know SQL and Python basics, which help me handle data carefully.\n\nMy resume is attached with this email. I would be grateful for an opportunity to discuss how I can contribute to your team.\n\n${sign}`;
+ }else if(tpl==='fresher'){
+  subject=`Application for ${role} (Fresher) — ${profile.name}`;
+  body=`${greeting}\n\nI am a fresher applying for the ${role} role at ${company}.\n\n${profile.about}\n\nMy skills include ${profile.skills}. I am looking for ${profile.looking.toLowerCase()} and I am ready to join immediately.\n\nMy resume is attached with this email. Please let me know if there is a suitable opening for me.\n\n${sign}`;
+ }else{
+  subject=`Internship Application — ${profile.name} (${role})`;
+  body=`${greeting}\n\nI am writing to apply for an internship opportunity at ${company}, ideally in ${role==='Internship'?'a role matching my skills':role}.\n\n${profile.about}\n\nMy skills include ${profile.skills}. I am eager to learn how a professional team works and to contribute sincerely during the internship period.\n\nMy resume is attached with this email. I would be happy to attend an interview at your convenience.\n\n${sign}`;
+ }
+ $('e_subject').value=subject;$('e_body').value=body;
+}
+$('e_template').addEventListener('change',generateEmail);
+$('e_role').addEventListener('change',generateEmail);
+generateEmail();
+function copyEmail(){
+ const text='Subject: '+$('e_subject').value+'\n\n'+$('e_body').value;
+ navigator.clipboard.writeText(text).then(()=>toast('Email copied ✓')).catch(()=>toast('Copy failed — select and copy manually'));
+}
+function mailtoEmail(){
+ const to=$('e_to').value.trim();
+ if(!to){toast('First enter the email address to send to');$('e_to').focus();return}
+ location.href='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent($('e_subject').value)+'&body='+encodeURIComponent($('e_body').value);
+}
+function trackFromEmail(){
+ $('t_company').value=chosenCompany();$('t_role').value=$('e_role').value;
+ $('t_date').value=new Date().toISOString().slice(0,10);
+ document.getElementById('tracker').scrollIntoView({behavior:'smooth'});
+ toast('Filled in tracker — press Add');
+}
+
+/* ---------- Tracker ---------- */
+let apps=store.get('fih_apps',[]);
+$('t_date').value=new Date().toISOString().slice(0,10);
+function renderTracker(){
+ $('trackerBody').innerHTML=apps.map((a,i)=>`<tr>
+  <td><b style="color:#fff">${a.company}</b></td><td>${a.role}</td><td>${a.date}</td>
+  <td><select onchange="setStatus(${i},this.value)" style="width:auto;padding:5px 8px;font-size:.85rem">
+   ${['Applied','Replied','Interview','Rejected','Selected'].map(s=>`<option ${s===a.status?'selected':''}>${s}</option>`).join('')}
+  </select></td>
+  <td>${a.notes||''}</td>
+  <td><button class="btn small danger" onclick="deleteApp(${i})">✕</button></td></tr>`).join('');
+ $('trackerEmpty').style.display=apps.length?'none':'block';
+ $('statApplied').textContent=apps.length;
+ $('statReplies').textContent=apps.filter(a=>['Replied','Interview','Selected'].includes(a.status)).length;
+}
+function addApplication(){
+ const company=$('t_company').value.trim();
+ if(!company){toast('Enter the company name');return}
+ apps.unshift({company,role:$('t_role').value.trim()||'—',status:$('t_status').value,
+  date:$('t_date').value||new Date().toISOString().slice(0,10),notes:$('t_notes').value.trim()});
+ store.set('fih_apps',apps);renderTracker();
+ $('t_company').value='';$('t_role').value='';$('t_notes').value='';
+ toast('Application added ✓');
+}
+function setStatus(i,s){apps[i].status=s;store.set('fih_apps',apps);renderTracker()}
+function deleteApp(i){apps.splice(i,1);store.set('fih_apps',apps);renderTracker()}
+function exportCSV(){
+ if(!apps.length){toast('Nothing to export yet');return}
+ const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const csv='Company,Role,Date,Status,Notes\n'+apps.map(a=>[a.company,a.role,a.date,a.status,a.notes].map(esc).join(',')).join('\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ a.download='ferit_applications.csv';a.click();URL.revokeObjectURL(a.href);
+}
+renderTracker();
+
+/* ---------- Daily plan ---------- */
+const tasks=[
+ 'Apply to 10 companies (careers page or email) and add each one to the tracker',
+ 'Check Internshala + Wellfound new postings and apply to the best 3',
+ 'Send 2 follow-up emails for applications older than 5 days with no reply',
+ 'Practice Excel for 20 minutes (formulas, pivot table, VLOOKUP/XLOOKUP)',
+ 'Practice Python or SQL for 20 minutes',
+ 'Improve your LinkedIn / Internshala profile by one small thing',
+ 'Note down any reply or interview date in the tracker'
+];
+const today=new Date().toISOString().slice(0,10);
+let plan=store.get('fih_plan',{date:today,done:[]});
+if(plan.date!==today)plan={date:today,done:[]};
+function renderPlan(){
+ $('planList').innerHTML=tasks.map((t,i)=>`
+  <label class="task ${plan.done.includes(i)?'done':''}">
+   <input type="checkbox" ${plan.done.includes(i)?'checked':''} onchange="toggleTask(${i})">
+   <span>${t}</span></label>`).join('');
+ const pct=Math.round(plan.done.length/tasks.length*100);
+ $('planBar').style.width=pct+'%';$('statToday').textContent=pct+'%';
+}
+function toggleTask(i){
+ plan.done=plan.done.includes(i)?plan.done.filter(x=>x!==i):[...plan.done,i];
+ store.set('fih_plan',plan);renderPlan();
+}
+renderPlan();
+</script>
+</body>
+</html>
